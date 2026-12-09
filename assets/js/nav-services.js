@@ -92,6 +92,18 @@
       desc: 'خدمات نقل وتجهيز أثاث الفنادق'
     },
     {
+      name: 'نقل أثاث المستشفيات والعيادات بجدة',
+      path: '/hospital-furniture-moving-in-jeddah/',
+      icon: 'fa-hospital',
+      desc: 'نقل أثاث العيادات والمراكز الطبية على مراحل'
+    },
+    {
+      name: 'نقل أثاث المدارس بجدة',
+      path: '/school-furniture-moving-in-jeddah/',
+      icon: 'fa-school',
+      desc: 'نقل فصول ومعامل ومكتبات المدارس'
+    },
+    {
       name: 'نقل عفش سكني بجدة',
       path: '/residential-furniture-moving-in-jeddah/',
       icon: 'fa-home',

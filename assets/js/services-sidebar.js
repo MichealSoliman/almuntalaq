@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: 'نقل غرف نوم بجدة', path: '/bedroom-moving-jeddah/' },
     { name: 'نقل المطابخ بجدة', path: '/kitchen-moving-in-jeddah/' },
     { name: 'نقل أثاث الفنادق بجدة', path: '/hotel-furniture-moving-in-jeddah/' },
+    { name: 'نقل أثاث المستشفيات والعيادات بجدة', path: '/hospital-furniture-moving-in-jeddah/' },
+    { name: 'نقل أثاث المدارس بجدة', path: '/school-furniture-moving-in-jeddah/' },
     { name: 'نقل عفش سكني بجدة', path: '/residential-furniture-moving-in-jeddah/' }
   ];
 
