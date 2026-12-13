@@ -6,6 +6,8 @@ const D = 'https://almontalaqmoving.com';
 const args = process.argv.slice(2);
 const posts = (args.length ? args : ['./post-checklist.js', './post-besttime.js']).map(p => require(require('path').resolve(p)));
 const allPosts = [
+  ['/blogs/restaurant-relocation-checklist-jeddah/', 'قائمة نقل مطعم أو كافيه'],
+  ['/blogs/shop-relocation-keep-customers-jeddah/', 'نقل المحل دون خسارة العملاء'],
   ['/blogs/clinic-relocation-plan-jeddah/', 'خطة نقل عيادة أو مركز طبي'],
   ['/blogs/school-furniture-moving-summer-jeddah/', 'نقل أثاث المدرسة في الإجازة'],
   ['/blogs/moving-furniture-towers-compounds-jeddah/', 'النقل في الأبراج والمجمعات'],

@@ -104,6 +104,18 @@
       desc: 'نقل فصول ومعامل ومكتبات المدارس'
     },
     {
+      name: 'نقل أثاث المطاعم والكافيهات بجدة',
+      path: '/restaurant-furniture-moving-in-jeddah/',
+      icon: 'fa-utensils',
+      desc: 'نقل صالات ومعدات المطاعم ليلاً'
+    },
+    {
+      name: 'نقل المحلات والمعارض بجدة',
+      path: '/shop-showroom-moving-in-jeddah/',
+      icon: 'fa-store',
+      desc: 'نقل الأرفف والفترينات والبضاعة'
+    },
+    {
       name: 'نقل عفش سكني بجدة',
       path: '/residential-furniture-moving-in-jeddah/',
       icon: 'fa-home',
