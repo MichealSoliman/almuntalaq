@@ -1,6 +1,7 @@
 // Uploads changed site files to the live server over SSH.
 // Usage: node scripts/deploy.js            -> only lists what would change
-//        node scripts/deploy.js --write    -> backs up public_html on the server, uploads, verifies
+//        node scripts/deploy.js --write    -> backs up public_html on the server, uploads, verifies,
+//                                             then submits the changed pages to IndexNow
 // Connection details live in ~/.ssh/config under the host alias "almontalaq" (not in this repo).
 // Only files of this site are touched, and nothing is ever deleted on the server.
 const fs = require('fs');
@@ -15,7 +16,7 @@ const MAX = { maxBuffer: 256 * 1024 * 1024 };
 const ssh = (cmd, input) => execFileSync('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'almontalaq', cmd], { ...MAX, input });
 
 // public files only: no node_modules, scripts, src or project config
-const PUBLIC = /^(index\.html|404\.html|footer\.html|\.htaccess|robots\.txt|sitemap\.xml|site\.webmanifest|favicon\.ico|(assets|icons|components|dist)\/.+|(?!node_modules\/|scripts\/|src\/).+\/index\.html)$/;
+const PUBLIC = /^(index\.html|404\.html|footer\.html|\.htaccess|robots\.txt|llms\.txt|[0-9a-f]{32}\.txt|sitemap\.xml|site\.webmanifest|favicon\.ico|(assets|icons|components|dist)\/.+|(?!node_modules\/|scripts\/|src\/).+\/index\.html)$/;
 const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '.', ':!node_modules'], MAX)
   .toString().split('\0').concat('dist/output.css')
   .filter((f, i, a) => f && PUBLIC.test(f) && a.indexOf(f) === i && fs.existsSync(f));
@@ -42,4 +43,7 @@ if (write && list.length) {
   const left = changed();
   if (left.length) throw new Error('not uploaded correctly: ' + left.map(x => x[1]).join(', '));
   console.log(`uploaded and verified: ${list.length} files`);
+  // tell Bing/Yandex about the changed pages (a failure here does not undo the upload)
+  const { submit, toUrl } = require('./indexnow');
+  submit(list.map(([, f]) => toUrl(f))).catch(e => console.error('IndexNow failed: ' + e.message));
 }

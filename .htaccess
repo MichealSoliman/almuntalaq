@@ -155,3 +155,8 @@ Require all denied
 RedirectMatch 404 ^/(scripts|src|node_modules|\.git|\.vscode)(/|$)
 
 Options -Indexes
+
+# Serve text files (llms.txt, robots.txt) as UTF-8 so Arabic displays correctly
+<FilesMatch "\.txt$">
+Header set Content-Type "text/plain; charset=utf-8"
+</FilesMatch>
